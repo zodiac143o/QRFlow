@@ -1,0 +1,2 @@
+[functions.redirect]
+verify_jwt = false

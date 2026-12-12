@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-strong: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-blur: 28px;
+  --ice-glow: rgba(115, 217, 245, 0.35);
+}
+
+.dark {
+  color-scheme: dark;
+  --glass-bg: rgba(23, 43, 66, 0.50);
+  --glass-bg-strong: rgba(23, 43, 66, 0.68);
+  --glass-border: rgba(170, 205, 235, 0.22);
+  --ice-glow: rgba(115, 217, 245, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #172B3D;
+  background-color: #EDF5FC;
+  /* Continuous liquid-glass environment: diffused white light + pale blue reflections */
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgba(255, 255, 255, 0.95), transparent 60%),
+    radial-gradient(900px 500px at 88% 0%, rgba(165, 216, 245, 0.45), transparent 55%),
+    radial-gradient(800px 600px at 50% 110%, rgba(130, 155, 255, 0.18), transparent 60%),
+    radial-gradient(600px 400px at 85% 75%, rgba(115, 217, 245, 0.20), transparent 65%);
+  background-attachment: fixed;
+}
+
+.dark body {
+  color: #EAF3FB;
+  background-color: #0B1624;
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgba(64, 105, 150, 0.35), transparent 60%),
+    radial-gradient(900px 500px at 88% 0%, rgba(45, 90, 130, 0.30), transparent 55%),
+    radial-gradient(800px 600px at 50% 110%, rgba(50, 70, 130, 0.22), transparent 60%),
+    radial-gradient(600px 400px at 85% 75%, rgba(30, 90, 120, 0.20), transparent 65%);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+::selection {
+  background: rgba(115, 217, 245, 0.35);
+}
+
+@layer components {
+  /* ---- Core glass surfaces ---- */
+  .glass {
+    position: relative;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    box-shadow:
+      0 12px 40px rgba(102, 153, 204, 0.12),
+      inset 0 1px 2px rgba(255, 255, 255, 0.9),
+      inset 0 -1px 2px rgba(170, 205, 235, 0.15);
+  }
+  .dark .glass {
+    box-shadow:
+      0 12px 40px rgba(3, 10, 20, 0.35),
+      inset 0 1px 2px rgba(255, 255, 255, 0.10),
+      inset 0 -1px 2px rgba(90, 140, 190, 0.10);
+  }
+  .glass-strong {
+    background: var(--glass-bg-strong);
+  }
+  .glass-soft {
+    background: rgba(255, 255, 255, 0.32);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 20px;
+    box-shadow:
+      0 8px 28px rgba(102, 153, 204, 0.10),
+      inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+  .dark .glass-soft {
+    background: rgba(23, 43, 66, 0.42);
+    border: 1px solid rgba(170, 205, 235, 0.16);
+    box-shadow:
+      0 8px 28px rgba(3, 10, 20, 0.30),
+      inset 0 1px 2px rgba(255, 255, 255, 0.08);
+  }
+  /* Top inner highlight edge, like polished glass catching light */
+  .glass-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 22%);
+    mix-blend-mode: screen;
+  }
+  .dark .glass-edge::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 22%);
+  }
+
+  /* ---- Cards (drop-in replacement for old solid cards) ---- */
+  .card {
+    @apply glass glass-edge transition-all duration-300;
+  }
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 18px 55px rgba(102, 153, 204, 0.2),
+      inset 0 1px 2px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 2px rgba(170, 205, 235, 0.18);
+  }
+  .dark .card-hover:hover {
+    box-shadow:
+      0 18px 55px rgba(3, 10, 20, 0.5),
+      inset 0 1px 2px rgba(255, 255, 255, 0.12),
+      inset 0 -1px 2px rgba(90, 140, 190, 0.12);
+  }
+
+  /* ---- Inputs ---- */
+  .input {
+    @apply w-full rounded-xl border border-white/70 bg-white/45 px-3.5 py-2.5 text-sm text-ink-900 placeholder-ink-400 outline-none transition-all duration-200;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 1px 3px rgba(102, 153, 204, 0.08);
+  }
+  .input:focus {
+    border-color: rgba(115, 217, 245, 0.9);
+    box-shadow: 0 0 0 3px rgba(115, 217, 245, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.65);
+  }
+  .dark .input {
+    @apply border-white/10 bg-ink-900/40 text-ink-50;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.06);
+  }
+  .dark .input:focus {
+    background: rgba(23, 43, 66, 0.6);
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-300;
+  }
+
+  /* ---- Illuminated glass buttons ---- */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-ink-950 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    background: linear-gradient(110deg, #849BFF 0%, #70D8F5 100%);
+    box-shadow:
+      0 6px 22px rgba(115, 217, 245, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1px 2px rgba(80, 120, 200, 0.25);
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%);
+    pointer-events: none;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      0 10px 32px rgba(115, 217, 245, 0.5),
+      inset 0 1px 1px rgba(255, 255, 255, 0.9),
+      inset 0 -1px 2px rgba(80, 120, 200, 0.25);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/40 px-4 py-2.5 text-sm font-semibold text-ink-800 transition-all duration-300 hover:-translate-y-px hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 disabled:pointer-events-none disabled:opacity-50;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 4px 16px rgba(102, 153, 204, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+  .dark .btn-secondary {
+    @apply border-white/10 bg-ink-800/40 text-ink-100 hover:bg-ink-800/60;
+    box-shadow: 0 4px 16px rgba(3, 10, 20, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-600 transition-colors duration-200 hover:bg-white/50 hover:text-ink-900 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .dark .btn-ghost {
+    @apply text-ink-300 hover:bg-white/10 hover:text-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-lg bg-white/40 dark:bg-white/10;
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  }
+  .dark .skeleton {
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  }
+
+  /* ---- Chrome / metallic typography ---- */
+  .chrome-text {
+    background: linear-gradient(180deg,
+      #FFFFFF 0%,
+      #DCE9F5 28%,
+      #9FB2C6 48%,
+      #C5D3E2 55%,
+      #7E94AC 72%,
+      #B8C9DB 88%,
+      #F1F6FB 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 3px rgba(102, 153, 204, 0.35));
+  }
+  .dark .chrome-text {
+    background: linear-gradient(180deg,
+      #F5FAFF 0%,
+      #C9DAEE 30%,
+      #8CA3B8 50%,
+      #DCE9F5 58%,
+      #7E94AC 78%,
+      #EAF3FB 100%);
+    filter: drop-shadow(0 2px 4px rgba(3, 10, 20, 0.6));
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 via-accent-500 to-primary-500 bg-clip-text text-transparent;
+  }
+}
+
+/* ---- Ambient light sweep on glass panels ---- */
+.sheen-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.dark .sheen-sweep::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+/* ---- Four-point sparkle star ---- */
+.sparkle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.95) 0 18%, transparent 40%),
+    linear-gradient(white, white);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0.8;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 211, 226, 0.9);
+  border-radius: 8px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(60, 90, 120, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
